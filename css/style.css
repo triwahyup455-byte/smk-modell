@@ -1,0 +1,297 @@
+:root {
+    --primary: #2563eb;          /* biru sekolah */
+    --primary-dark: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --secondary: #f9fafb;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --info: #0ea5e9;
+    --text: #111827;
+    --muted: #6b7280;
+    --border-radius: 10px;
+    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.12);
+    --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background: radial-gradient(circle at top, #eff6ff 0, #eef2ff 35%, #e5e7eb 100%);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 2.5rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary-dark);
+}
+
+header p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    padding: 1.1rem 1.3rem;
+    margin-top: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    backdrop-filter: blur(8px);
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+    border-color: rgba(37, 99, 235, 0.25);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.card h2::before {
+    content: "";
+    width: 4px;
+    height: 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--primary), var(--info));
+}
+
+/* FORM */
+
+#transaction-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 0.9rem;
+    background-color: #f9fafb;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+}
+
+#transaction-form .btn {
+    margin-top: 1.5rem;
+}
+
+
+/* BUTTONS */
+
+.btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+}
+
+.btn.primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+.btn.secondary { background: linear-gradient(135deg, #6b7280, #4b5563); }
+.btn.danger { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.btn.success { background: linear-gradient(135deg, #22c55e, #15803d); }
+.btn.info { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+
+.btn.small {
+    padding: 0.27rem 0.6rem;
+    font-size: 0.8rem;
+    box-shadow: none;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.8rem;
+}
+
+.summary-item {
+    background: radial-gradient(circle at top left, #eff6ff 0, #f9fafb 40%, #e5e7eb 100%);
+    border-radius: 12px;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
+.summary-item h3 {
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.summary-item p {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary-dark);
+}
+
+/* FILTER & REKAP */
+#recap-section .filter-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.7rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.recap-summary p {
+    font-size: 0.9rem;
+    margin-top: 0.15rem;
+    color: var(--muted);
+}
+
+.export-buttons {
+    margin-top: 0.9rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* TABLE */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: linear-gradient(90deg, var(--primary), var(--info));
+    color: #f9fafb;
+}
+
+th,
+td {
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+tbody tr:hover {
+    background: #eef2ff;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 0.8rem 0.9rem;
+    }
+
+    th,
+    td {
+        font-size: 0.8rem;
+    }
+}

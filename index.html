@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kas Ekstrakurikuler Tari SMK</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- LIBRARY EXCEL (SheetJS) -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+        </head>
+<body>
+<div class="container">
+    <header>
+        <h1>Kas Tari SMK Modellink</h1>
+        <p>Pencatatan pemasukan dan pengeluaran kas secara rapi dan berkelanjutan.</p>
+    </header>
+
+    <!-- CARD INPUT TRANSAKSI -->
+    <section class="card" id="form-section">
+        <h2>Input Transaksi Kas</h2>
+        <form id="transaction-form">
+            <div class="form-group">
+                <label for="type">Jenis Transaksi</label>
+                <select id="type" required>
+                    <option value="income">Pemasukan</option>
+                    <option value="expense">Pengeluaran</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Tanggal</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Nominal (Rp)</label>
+                <input type="number" id="amount" min="0" step="100" required placeholder="contoh: 50000">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Keterangan</label>
+                <input type="text" id="description" required placeholder="asal dana / penggunaan dana">
+            </div>
+
+            <button type="submit" class="btn primary">Simpan Transaksi</button>
+            <button type="button" id="clear-all" class="btn danger">Hapus Semua Data</button>
+        </form>
+    </section>
+
+    <!-- CARD RINGKASAN -->
+    <section class="card" id="summary-section">
+        <h2>Ringkasan Kas</h2>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <h3>Total Pemasukan</h3>
+                <p id="total-income">Rp 0</p>
+            </div>
+            <div class="summary-item">
+                <h3>Total Pengeluaran</h3>
+                <p id="total-expense">Rp 0</p>
+            </div>
+            <div class="summary-item">
+                <h3>Saldo Kas</h3>
+                <p id="balance">Rp 0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARD FILTER & REKAP -->
+    <section class="card" id="recap-section">
+        <h2>Rekap Kas Bulanan & Tahunan</h2>
+        <div class="filter-row">
+            <div>
+                <label for="filter-month">Bulan</label>
+                <select id="filter-month">
+                    <option value="">Semua</option>
+                    <option value="1">Januari</option>
+                    <option value="2">Februari</option>
+                    <option value="3">Maret</option>
+                    <option value="4">April</option>
+                    <option value="5">Mei</option>
+                    <option value="6">Juni</option>
+                    <option value="7">Juli</option>
+                    <option value="8">Agustus</option>
+                    <option value="9">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Desember</option>
+                </select>
+            </div>
+            <div>
+                <label for="filter-year">Tahun</label>
+                <input type="number" id="filter-year" placeholder="misal: 2026">
+            </div>
+            <div class="filter-actions">
+                <button type="button" id="apply-filter" class="btn">Terapkan Filter</button>
+                <button type="button" id="reset-filter" class="btn secondary">Reset</button>
+            </div>
+        </div>
+
+        <div class="recap-summary">
+            <p><strong>Rekap:</strong> <span id="recap-label">Semua transaksi</span></p>
+            <p>Total Pemasukan: <span id="recap-income">Rp 0</span></p>
+            <p>Total Pengeluaran: <span id="recap-expense">Rp 0</span></p>
+            <p>Saldo Periode: <span id="recap-balance">Rp 0</span></p>
+        </div>
+
+        <div class="export-buttons">
+            <button type="button" id="export-excel" class="btn success">Download Rekap Excel</button>
+                  </div>
+    </section>
+
+    <!-- CARD TABEL TRANSAKSI -->
+    <section class="card" id="transactions-section">
+        <h2>Daftar Transaksi</h2>
+        <div class="table-wrapper" id="table-wrapper">
+            <table id="transactions-table">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Jenis</th>
+                    <th>Keterangan</th>
+                    <th>Nominal (Rp)</th>
+                    <th>Saldo</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody id="transactions-body">
+                <!-- Diisi via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Ekstrakurikuler Tari SMK</p>
+        <p>®TRI WAHYU PUSPITASARI</p>
+    </footer>
+</div>
+
+<!-- JS -->
+<script src="js/script.js"></script>
+</body>
+</html>
